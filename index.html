@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+
+</head>
+
+<body class="bg-gradient-to-br from-cyan-500 to-blue-700 min-h-screen flex items-center justify-center p-4 text-white">
+
+    <div class="w-full max-w-4xl mx-auto">
+        <div id="weather-app"
+            class="glass-card rounded-3xl shadow-lg p-6 md:p-8 transition-all duration-500 ease-in-out">
+
+            <div class="flex items-center gap-4 mb-6">
+                <input type="text" id="city-input" placeholder="Enter city name..."
+                    class="w-full bg-white/20 border-2 border-white/30 rounded-full px-5 py-3 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 transition duration-300">
+                <button id="search-btn"
+                    class="bg-white/30 hover:bg-white/50 transition-colors duration-300 rounded-full p-3 flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="text-white">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="loader" class="text-center py-10 hidden">
+                <svg class="animate-spin h-10 w-10 text-white mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
+                </svg>
+                <p class="mt-4 text-lg">Fetching weather data...</p>
+            </div>
+
+            <div id="error-message" class="text-center py-10 hidden">
+                <p class="text-xl text-yellow-300 font-semibold">Oops! Something went wrong.</p>
+                <p id="error-text" class="mt-2 text-white/80"></p>
+            </div>
+
+            <div id="weather-content" class="hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                    <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                        <h1 id="city-name" class="text-4xl md:text-5xl font-bold tracking-tight">Jammu</h1>
+                        <p id="current-date" class="text-lg text-white/80 mt-1">Friday, 29 August 2025</p>
+                        <div class="flex items-center gap-4 mt-6">
+                            <div id="weather-icon" class="w-24 h-24">
+                            </div>
+                            <div>
+                                <p id="temperature" class="text-7xl font-bold">25°C</p>
+                                <p id="weather-description" class="text-xl capitalize text-white/90">Clear Sky</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-6 grid grid-cols-2 gap-4">
+                        <div class="text-center">
+                            <p class="text-base text-white/70">Feels Like</p>
+                            <p id="feels-like" class="text-2xl font-semibold mt-1">26°C</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-base text-white/70">Humidity</p>
+                            <p id="humidity" class="text-2xl font-semibold mt-1">70%</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-base text-white/70">Wind Speed</p>
+                            <p id="wind-speed" class="text-2xl font-semibold mt-1">10 km/h</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-base text-white/70">Pressure</p>
+                            <p id="pressure" class="text-2xl font-semibold mt-1">1012 hPa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">5-Day Forecast</h2>
+                    <div id="forecast" class="forecast-container flex gap-4 overflow-x-auto pb-4">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>
